@@ -47,4 +47,14 @@ void main(List<String> arguments) async {
   }
 }
 
-Future<void> _etlGet(String path) => _httpClient.get('${_env[EnvVar.pathEtl]}$path');
+Future<void> _etlGet(String path) async {
+  final MyHttpResponse response = await _httpClient.get('${_env[EnvVar.pathEtl]}$path');
+  if (response.success) return;
+  // ETL failures used to be silently discarded: the response was never
+  // checked. Log the failure and retry once before giving up.
+  print('ETL job $path failed: [${response.statusCode}] ${response.statusMessage} — retrying once');
+  final MyHttpResponse retry = await _httpClient.get('${_env[EnvVar.pathEtl]}$path');
+  if (!retry.success) {
+    print('ETL job $path failed again: [${retry.statusCode}] ${retry.statusMessage}');
+  }
+}
