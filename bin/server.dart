@@ -27,17 +27,13 @@ Future<void> _loadEnv() async {
 void main(List<String> arguments) async {
   await _loadEnv();
 
-  List<CronJob> cronList = <CronJob>[
-    CronJob(time: '*/5 * * * *', name: 'online', task: () => _etlGet('/online')),
-    CronJob(time: '50 * * * *', name: 'exp-record', task: () => _etlGet('/exprecord')),
-    CronJob(time: '50 * * * *', name: 'current-exp', task: () => _etlGet('/currentexp')),
-    CronJob(time: '55 * * * *', name: 'expgain+today', task: () => _etlGet('/expgain+today')),
-    CronJob(time: '55 * * * *', name: 'expgain+yesterday', task: () => _etlGet('/expgain+yesterday')),
-    CronJob(time: '55 * * * *', name: 'expgain+last7days', task: () => _etlGet('/expgain+last7days')),
-    CronJob(time: '55 * * * *', name: 'expgain+last30days', task: () => _etlGet('/expgain+last30days')),
-    CronJob(time: '55 * * * *', name: 'expgain+last365days', task: () => _etlGet('/expgain+last365days')),
-    CronJob(time: '0 * * * *', name: 'rookmaster', task: () => _etlGet('/rookmaster')),
+  final List<CronJob> cronList = <CronJob>[
+    for (final CronJobSpec spec in kCronJobs) CronJob.fromSpec(spec, _etlGet),
   ];
+
+  // Fail fast on a bad cron expression before scheduling anything: a typo
+  // must not leave the service running with a partial schedule.
+  CronJob.validateAll(cronList);
 
   print('Scheduling cron jobs:');
   for (int i = 0; i < cronList.length; i++) {
