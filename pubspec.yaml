@@ -11,13 +11,26 @@ dependencies:
   forgottenlandapp_utils:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-utils"
-      ref: master
+      # Pinned to the master tip at 2026-12-11; bump deliberately so a
+      # breaking change upstream cannot silently break the next build.
+      ref: d98c6c4a5d900de414465c36eabfa23af4d700e3
   forgottenlandapp_adapters:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-adapters"
-      ref: master
+      # Pinned to the master tip at 2026-12-11; bump deliberately.
+      ref: 6d23f2c9f5c814f4228ad83cfbe13c618a318b13
   dotenv: ^4.2.0
 
 dev_dependencies:
   lints: ^5.1.1
   test: ^1.16.0
+
+dependency_overrides:
+  # forgottenlandapp_adapters still declares forgottenlandapp_utils at
+  # ref: master, so without this the pinned commit above conflicts with
+  # that transitive requirement. The override pins the copy actually used
+  # to the same commit; drop it once adapters pins utils itself.
+  forgottenlandapp_utils:
+    git:
+      url: "https://github.com/natanrauber/forgottenlandapp-utils"
+      ref: d98c6c4a5d900de414465c36eabfa23af4d700e3
