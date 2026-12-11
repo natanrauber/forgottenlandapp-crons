@@ -25,6 +25,7 @@ void main() {
         'expgain+last7days',
         'expgain+last30days',
         'expgain+last365days',
+        'events',
         'rookmaster',
       ];
       final List<String> names =

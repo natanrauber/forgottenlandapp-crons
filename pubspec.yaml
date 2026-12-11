@@ -11,14 +11,14 @@ dependencies:
   forgottenlandapp_utils:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-utils"
-      # Pinned to the master tip at 2025-10-01; bump deliberately so a
+      # Pinned to the master tip at 2026-12-11; bump deliberately so a
       # breaking change upstream cannot silently break the next build.
-      ref: 6dbf34ca917f961f2b2c910a1cc608c7dbb1c32b
+      ref: d98c6c4a5d900de414465c36eabfa23af4d700e3
   forgottenlandapp_adapters:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-adapters"
-      # Pinned to the master tip at 2025-10-01; bump deliberately.
-      ref: 305ec36e9aeea8491bd01b4ac66714567fdd63a5
+      # Pinned to the master tip at 2026-12-11; bump deliberately.
+      ref: 6d23f2c9f5c814f4228ad83cfbe13c618a318b13
   dotenv: ^4.2.0
 
 dev_dependencies:
@@ -33,4 +33,4 @@ dependency_overrides:
   forgottenlandapp_utils:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-utils"
-      ref: 6dbf34ca917f961f2b2c910a1cc608c7dbb1c32b
+      ref: d98c6c4a5d900de414465c36eabfa23af4d700e3

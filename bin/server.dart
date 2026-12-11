@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dotenv/dotenv.dart';
@@ -35,12 +36,36 @@ void main(List<String> arguments) async {
   // must not leave the service running with a partial schedule.
   CronJob.validateAll(cronList);
 
-  print('Scheduling cron jobs:');
+  logLine('scheduling ${cronList.length} cron jobs');
   for (int i = 0; i < cronList.length; i++) {
     CronJob e = cronList[i];
-    print('\t[${i + 1}/${cronList.length}] (${e.time}) ${e.name}');
+    logLine('job ${i + 1}/${cronList.length} time=${e.time} name=${e.name}');
     e.start();
   }
+
+  // Liveness signal: a heartbeat line every 5 minutes so a stuck or dead
+  // scheduler is visible in the logs without waiting for users to notice
+  // stale data on the site.
+  Timer.periodic(const Duration(minutes: 5), (_) {
+    logLine('heartbeat jobs=${cronList.length} status=alive');
+  });
+
+  // Graceful shutdown: stop scheduling and let a running job finish
+  // before exiting, instead of being killed mid-request.
+  bool shuttingDown = false;
+  Future<void> shutdown(ProcessSignal signal) async {
+    if (shuttingDown) {
+      return;
+    }
+    shuttingDown = true;
+    logLine('signal=$signal status=shutting-down');
+    await closeScheduler();
+    logLine('status=stopped');
+    exit(0);
+  }
+
+  ProcessSignal.sigterm.watch().listen(shutdown);
+  ProcessSignal.sigint.watch().listen(shutdown);
 }
 
 Future<void> _etlGet(String path) => _httpClient.get('${_env[EnvVar.pathEtl]}$path');
