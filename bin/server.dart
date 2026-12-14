@@ -60,7 +60,10 @@ void main(List<String> arguments) async {
   bool shuttingDown = false;
   Future<void> shutdown(ProcessSignal signal) async {
     if (shuttingDown) {
-      return;
+      // Second signal while waiting for a running job: stop waiting
+      // and exit now, so shutdown can never hang the process.
+      logLine('signal=$signal status=force-stopped');
+      exit(1);
     }
     shuttingDown = true;
     logLine('signal=$signal status=shutting-down');
