@@ -9,12 +9,11 @@ COPY . .
 # Resolve app dependencies.
 RUN dart pub get
 
-# Load env variables
-ARG pathEtl
-
-# Compile server
+# Compile server. No --define here: the app never reads compile-time
+# defines (no String.fromEnvironment); it reads `pathEtl` at runtime
+# from the process environment (or a .env file), so the hosting
+# platform must set `pathEtl` as a runtime environment variable.
 RUN dart compile exe \
-    --define=pathEtl=${pathEtl} \
     bin/server.dart \
     -o bin/server
 
