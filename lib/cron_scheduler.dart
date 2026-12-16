@@ -39,22 +39,22 @@ const List<CronJobSpec> kCronJobs = <CronJobSpec>[
       name: 'expgain+today', time: '55 * * * *', path: '/expgain+today'),
   CronJobSpec(
       name: 'expgain+yesterday',
-      time: '55 * * * *',
+      time: '57 9 * * *',
       path: '/expgain+yesterday'),
   CronJobSpec(
       name: 'expgain+last7days',
-      time: '55 * * * *',
+      time: '57 9 * * *',
       path: '/expgain+last7days'),
   CronJobSpec(
       name: 'expgain+last30days',
-      time: '55 * * * *',
+      time: '57 9 * * *',
       path: '/expgain+last30days'),
   CronJobSpec(
       name: 'expgain+last365days',
-      time: '55 * * * *',
+      time: '57 9 * * *',
       path: '/expgain+last365days'),
   CronJobSpec(name: 'events', time: '55 * * * *', path: '/events'),
-  CronJobSpec(name: 'rookmaster', time: '0 * * * *', path: '/rookmaster'),
+  CronJobSpec(name: 'rookmaster', time: '2 10 * * *', path: '/rookmaster'),
 ];
 
 class CronJob {
